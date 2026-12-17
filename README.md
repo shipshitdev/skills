@@ -4,7 +4,7 @@
 
 ![Project Type](https://img.shields.io/badge/Project-Skills-blue)
 
-16 user-invoked commands for development workflows. Works with Claude Code,
+17 user-invoked commands for development workflows. Works with Claude Code,
 OpenAI Codex, and Cursor.
 
 Every command is one word. Related workflows share a command and take an action
@@ -113,7 +113,8 @@ production. One-time setup is in
 /check #42                         # a PR
 /check adversarial #42             # multi-model panel, with pstack interrogate installed
 /check grok #42                    # second opinion from the Grok CLI, findings verified
-/check council #42                 # panel of every installed provider CLI, scored rounds in the PR body
+/council #42                       # independent audit of a PR
+/council config                    # inspect aliases and effort offline
 ```
 
 ### Land and clean up
@@ -192,6 +193,15 @@ for human approval.
 /board sync <board URL>            # reconcile cards with real PR and deploy state
 ```
 
+## Council setup
+
+Use `/council` for the current branch or `/council security #42` for a focused PR
+audit. In your trusted agent instructions, list at least two providers with
+their model aliases and read-only launchers. Each launcher receives the same
+approved evidence on standard input and returns findings on standard output.
+Run `/council config` to see which aliases and effort settings the host supplies.
+Change them in that policy without reinstalling the skill.
+
 ## Commands
 
 | Command | Actions | What it does |
@@ -201,7 +211,8 @@ for human approval.
 | `/test` | | Runs tests at the right scope and reports failures with evidence. |
 | `/qa` | `run` (default), `review`, `prod` | Interactive localhost QA loop, a verification pass over finished agent work, or post-release QA on production. |
 | `/verify` | `loop` (default), `check`, `debug`, `fix` | Verify, debug, fix, and re-verify until green. Runs unattended in Codex or Claude Code. |
-| `/check` | `code` (default), `grok`, `council`, `week` | Code review, a verified Grok second opinion, a scored multi-provider panel, or the weekly engineering review. |
+| `/check` | `code` (default), `grok`, `week` | Code review, a verified Grok second opinion, or the weekly engineering review. |
+| `/council` | `config`, `architecture`, `security` | Audit a branch, PR or question with the configured reviewers. |
 | `/standup` | `all`, `audit` | Personal git recap, or everyone's merged changes with an optional audit. |
 | `/git` | `worktree`, `safety`, `conflicts`, `pr`, `ci`, `babysit`, `modernize`, `merge`, `cleanup` | Local git and GitHub: worktrees, secret guards, conflicts, PRs, CI fixes, PR babysitting, stale-PR updates, merging, cleanup. |
 | `/performances` | `parallel`, `dbload`, `otel`, `logging`, `select`, `url`, `regex`, `jsonb`, `all` | Measured, behavior-preserving performance refactors, one PR per action. |
