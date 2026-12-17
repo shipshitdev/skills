@@ -4,7 +4,7 @@ last_verified: 2026-11-16
 
 ## What This Repo Is
 
-Public skills library at `shipshitdev/skills`: 25 user-invoked skills, installed
+Public skills library at `shipshitdev/skills`: 17 user-invoked skills, installed
 with `bunx skills add shipshitdev/skills --skill <name>`. Works with Claude Code,
 Codex, and Cursor. No marketplace bundles, commands, or generated catalog.
 
@@ -18,6 +18,12 @@ Codex, and Cursor. No marketplace bundles, commands, or generated catalog.
 - **CI:** `checks` on every PR — lint, validate, test, `bun audit`
 
 ## Architecture Decisions
+
+### Standalone council (2026-12-17)
+
+`/council` reads the host roster on each invocation. Keep aliases, effort and
+launchers in the host policy. The skill owns audit scope, per-provider approval,
+parallel read-only review and source verification. `/council config` stays offline.
 
 ### User-invoked only, trimmed to 28 (2026-10-20)
 
